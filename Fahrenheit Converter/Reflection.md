@@ -17,6 +17,25 @@ The rest of what I learned is as follows:
 * Re-Formatted the table and condensed the number of decimal places the calculation printed.
 * Used a Printf statement to format the values, using %10d to allow for integer multiplication.
 * Made the code run up to 100 + the starting value to allow for any value.
+* Added `input.close();` at the end of `main()` to properly close the `Scanner`.
+
+## Code Demonstrations
+
+### 1. Scalable Conversion Loop
+
+**Method:** `main(String[] args)`
+
+The `for` loop starts at the user's input value and steps by 10 degrees up to `start + 100`, computing Celsius and formatting each row with `printf`.
+
+![Fahrenheit Conversion Loop](images/fc_conversion_loop.png)
+
+### 2. Sample Output
+
+**Method:** `main(String[] args)`
+
+Sample run starting at `0` degrees Fahrenheit and printing the table through `100` degrees.
+
+![Fahrenheit Converter Output](images/fc_output.png)
 
 ## What I would change in the future:
 * Run the code both ways to display up to 100 degrees in both directions from the initial input, bolding the user's value.
