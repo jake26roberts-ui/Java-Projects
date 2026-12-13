@@ -1,5 +1,14 @@
 import java.util.Scanner;
 public class FahrenheitConverter {
+	/* 
+	*Name: Jacob Roberts
+	* Class: CS1150 (T/Thu)
+	* Due: Sept 4, 2025
+	* Description: Assignment #1
+	* This program demonstrates that I understand basic program structure by
+	* printing a couple paragraphs that tell the instructor what I’m passionate
+	* about. It also gives a little practice with arithmetic in Java.
+	*/
 	public static void main(String[] args) {
 		Scanner input = new Scanner(System.in);
 		
@@ -19,5 +28,6 @@ public class FahrenheitConverter {
 			System.out.printf("%10d     %10.4f%n", (int)i, celsius);
 		}//end of for-loop
 		
+		input.close();
 	} // main
-} // end class FahrenheitConverter
+} // Assignment 1
