@@ -3,25 +3,6 @@ import java.io.IOException;
 import java.io.PrintWriter;
 
 public class CarFuelSimulation {
-	/*
-     * Name: Jacob Roberts
-     * Class: CS1150 (T/Thu)
-     * Due: Dec. 3, 2026
-     * Description: Assignment #11
-     * This assignment provides an opportunity to work with an array of objects and an object that contains two other objects. The array will hold Car objects and each Car object will contain both an Odometer object and Fuel Gauge object. The code will simulate driving cars until all cars run out of gas.
-In the code, perform three tasks:
--	Task 1: Create the Car objects as described below and place them into an array.
--	Task 2: Display the cars at the start of the simulation.
--	Task 3: Simulate driving the cars until all the cars run out of gas.
-o	Display the cars in the order in which they run out of gas.
--	Task 4: Display the cars at the end of the simulation.
-In this assignment, the completed program contains four classes:
--	Assignment11 – contains main (test program that creates and works with the other 3 classes)
--	Car – represents one car
--	Odometer – represents the odometer in a car
--	Fuel Gauge – represents the fuel gauge in a car
-
-     */
 
 	public static void main(String[] args) throws IOException {
 		
