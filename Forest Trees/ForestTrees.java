@@ -1,13 +1,6 @@
 public class ForestTrees {
 
     public static void main(String[] args) {
-        /*
-         * Name: Jacob Roberts
-         * Class: CS1150 (T/Thu)
-         * Due: Nov. 19, 2026
-         * Description: Assignment #10
-         * Work with Tree objects in an array in main and in a Forest object.
-         */
     		// Creating an array of Tree objects (7 trees)
         Tree[] trees = new Tree[7];
         trees[0] = new Tree("Giant Sequoia", 275);
