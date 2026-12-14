@@ -1,4 +1,3 @@
-
 # Reflection – Beach Snack Bar in Java
 
 ## Project Overview
@@ -38,7 +37,7 @@ This section contains screenshots or short recordings demonstrating important pa
 
 The menu uses `printf` with a fixed format string so the snack names and the two price columns line up. Each snack has a small and a large drink price.
 
-<!-- Insert screenshot or recording here -->
+![Printing the Menu](images/bsb_menu.png)
 
 ### 2. Choosing the Base Price
 
@@ -46,7 +45,7 @@ The menu uses `printf` with a fixed format string so the snack names and the two
 
 This section uses nested `if` statements. The outer check picks the snack, and the inner check picks the price for a small or large drink.
 
-<!-- Insert screenshot or recording here -->
+![Choosing the Base Price](images/bsb_base_price.png)
 
 ### 3. Calculating the Discount, Tax, and Total
 
@@ -54,7 +53,7 @@ This section uses nested `if` statements. The outer check picks the snack, and t
 
 This section adds the student and military discount rates together, subtracts the reduction from the base price, and then applies the 7.5% tax to the discounted price.
 
-<!-- Insert screenshot or recording here -->
+![Calculating Discount, Tax, and Total](images/bsb_discounts_tax.png)
 
 ### 4. Receipt Output
 
@@ -69,7 +68,7 @@ This section prints the item, the reduction, the taxes, and the total. A run wit
 
 A second run with `2`, `Large`, `n`, `y` printed a base price of $16.00, a reduction of $2.40, taxes of $1.02, and a total of $14.62.
 
-<!-- Insert screenshot or recording here -->
+![Beach Snack Bar Receipt Output](images/bsb_receipt_output.png)
 
 ---
 
