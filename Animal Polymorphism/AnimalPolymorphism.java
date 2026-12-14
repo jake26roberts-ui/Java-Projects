@@ -3,19 +3,6 @@ import java.io.File;
 import java.util.Scanner;
 
 public class AnimalPolymorphism {
-	/*
-     * Name: Jacob Roberts
-     * Class: CS1150 (T/Thu)
-     * Due: Dec. 10, 2026
-     * Description: Assignment #12
-     * This assignment is an opportunity to work with objects using inheritance and polymorphism. Write a program that creates one superclass 
-     * (parent), several subclasses (children), and use polymorphism. Write code to create the following hierarchy in your program:
-     * Superclass: Animal
-     * Sublasses of Animal: Bear, Elephant, Monkey, Sloth.
-     * 
-     * The code will perform actions on these objects and display information proving you have properly used inheritance and polymorphism. 
-     * Use the provided file Animals.txt to test your code.
-	*/
 	public static void main(String[] args) throws IOException {
 		// Setup the file reference and Scanner to read from Animals.txt
 		File inputFileName = new File("Animals.txt");
