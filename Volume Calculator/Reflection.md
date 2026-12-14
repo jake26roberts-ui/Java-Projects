@@ -38,7 +38,7 @@ This section contains screenshots or short recordings demonstrating important pa
 
 This method uses a `do-while` loop to print the menu and read the user's number. If the number is less than 0 or greater than 4, it prints the error and asks again. It returns the number once it is in range.
 
-<!-- Insert screenshot or recording here -->
+![Choosing a Shape](images/vc_menu_method.png)
 
 ### 2. Calculating the Volume of a Shape
 
@@ -46,7 +46,7 @@ This method uses a `do-while` loop to print the menu and read the user's number.
 
 Each method takes the measurements as parameters and returns the volume. The formulas are `s^3`, `(4/3)πr^3`, `πr^2h`, and `l × w × h`.
 
-<!-- Insert screenshot or recording here -->
+![Volume Calculation Methods](images/vc_formulas.png)
 
 ### 3. Main Program Loop
 
@@ -54,7 +54,7 @@ Each method takes the measurements as parameters and returns the volume. The for
 
 The `while (selection != 0)` loop runs the chosen calculation, prints the result, and then calls `getShapeOption()` again. When the user enters 0, the program prints `Happy Mathing :)` and closes the `Scanner`.
 
-<!-- Insert screenshot or recording here -->
+![Main Program Loop](images/vc_main_loop.png)
 
 ### 4. Sample Output
 
@@ -69,7 +69,7 @@ These test runs printed the expected volumes:
 
 An entry of `9` printed `9 is not a valid entry - try again`, and an entry of `0` printed `Happy Mathing :)`.
 
-<!-- Insert screenshot or recording here -->
+![Volume Calculator Output](images/vc_output.png)
 
 ---
 
