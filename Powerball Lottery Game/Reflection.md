@@ -37,7 +37,7 @@ This section contains screenshots or short recordings demonstrating important pa
 
 The program first checks that the string has exactly two characters. Then it converts each letter to uppercase and checks that both are between `'A'` and `'Z'`. Any other input prints an error and ends the program.
 
-<!-- Insert screenshot or recording here -->
+![Validating Player Input](images/pb_validation.png)
 
 ### 2. Generating the Winning Ticket
 
@@ -45,7 +45,7 @@ The program first checks that the string has exactly two characters. Then it con
 
 The winning letters are created by adding a random number from 0 to 25 to `MIN_LETTER` (65, the ASCII value for `'A'`) and casting the result to a `char`. The winning number is `1 + (int)(Math.random() * 10)`, which gives a value from 1 to 10.
 
-<!-- Insert screenshot or recording here -->
+![Generating the Winning Ticket](images/pb_generation.png)
 
 ### 3. Deciding the Prize
 
@@ -53,7 +53,7 @@ The winning letters are created by adding a random number from 0 to 25 to `MIN_L
 
 The program stores each match in a `boolean`, then checks the jackpot, the $100 prize, the $40 prize, and the $20 prize in order.
 
-<!-- Insert screenshot or recording here -->
+![Deciding the Prize](images/pb_prize_logic.png)
 
 ### 4. Sample Output
 
@@ -61,7 +61,7 @@ The program stores each match in a `boolean`, then checks the jackpot, the $100 
 
 A run with the player ticket `ab 5` printed the player's ticket next to the winning ticket. The program printed one of the prize messages, or `Your Powerball ticket did not win.` when nothing matched.
 
-<!-- Insert screenshot or recording here -->
+![Powerball Sample Output](images/pb_output.png)
 
 ---
 
@@ -87,7 +87,7 @@ I also used constants for the ranges and the ASCII value, which made the random 
 
 ## What I Would Improve
 
-The biggest issue is the one-letter prize. If the player matches one letter and also matches the Powerball number, the program prints `did not win`. The assignment only tests the cases it lists, so this is not wrong by itself, but a player who matches one letter and the number should probably still win something. I would decide that rule first and then update the `if` chain to match it.
+The biggest edge case in the prize logic is the one-letter prize check. In the updated code, the condition `(letter1Matches || letter2Matches) && numberMatches` awards $40 only when the player matches at least one letter **and** the Powerball number, while matching one letter without matching the Powerball number prints `Your Powerball ticket did not win.`. If I were to refine this further, I would decide whether matching one letter alone should still win $40 (using `!numberMatches`) or keep the combined condition clearly documented in the menu.
 
 I also have not tested the jackpot path. The code checks it first, and it should print `Congratulations! You won the Jackpot!` when all three values match. In 400 random runs with the ticket `ab 5`, the jackpot never appeared, so I cannot show it working from a real run.
 
