@@ -145,6 +145,7 @@ public static int[] findCommonElements(int[] array1, int[] array2)
 - Do not use enhanced `for-each` loops.
 - Use standard Java arrays rather than `ArrayList`.
 - Preserve the original array values.
+- Assume the incoming arrays do not contain `0`.
 
 ### Duplicate Removal
 
