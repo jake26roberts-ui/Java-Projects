@@ -1,4 +1,3 @@
-
 # Reflection – Vending Machine in Java
 
 ## Project Overview
@@ -38,7 +37,7 @@ This section contains screenshots or short recordings demonstrating important pa
 
 The menu is printed at the start of each pass through the outer `while (inService)` loop. It lists the nine selections and their prices.
 
-<!-- Insert screenshot or recording here -->
+![Displaying the Menu](images/vm_menu.png)
 
 ### 2. Processing Each Snack
 
@@ -46,7 +45,7 @@ The menu is printed at the start of each pass through the outer `while (inServic
 
 The number of snacks is read first. A `for` loop then runs once for each snack, reading the selection as a `String`, converting it to uppercase, and checking it with an `if`/`else if` chain. Each snack increases its own counter.
 
-<!-- Insert screenshot or recording here -->
+![Processing Each Snack](images/vm_processing.png)
 
 ### 3. Shutdown Check
 
@@ -54,7 +53,7 @@ The number of snacks is read first. A `for` loop then runs once for each snack, 
 
 When the number of snacks is 999, the program asks for the password. If the password is `COOKIES`, `inService` is set to `false`, and the outer loop stops at the end of that pass.
 
-<!-- Insert screenshot or recording here -->
+![Shutdown Check](images/vm_shutdown_check.png)
 
 ### 4. Shutdown Report
 
@@ -62,7 +61,7 @@ When the number of snacks is 999, the program asks for the password. If the pass
 
 After the loop ends, the program calculates the total sales and prints the number of each snack sold, the total number of snacks, and the total sales.
 
-<!-- Insert screenshot or recording here -->
+![Vending Machine Shutdown Report](images/vm_shutdown_output.png)
 
 ---
 
