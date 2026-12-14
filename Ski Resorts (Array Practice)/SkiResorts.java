@@ -1,19 +1,5 @@
 
 public class SkiResorts {
-	/* 
-	*Name: Jacob Roberts
-	* Class: CS1150 (T/Thu)
-	* Due: Oct 29, 2026
-	* Description: Assignment #8
-	* In this assignment you will learn to use arrays and perform several operations on the arrays. This
-	assignment will also give you a brief introduction to using a class and creating objects.
-	Write a program that creates two arrays:
-		• The 1ST array stores ski resort names
-		• The 2nd array stores snowfall amounts, where each snowfall amount corresponds to the ski
-	resort at the same index in the first array.
-	Use only the ski resorts and snowfall amounts provided in the table below.
-	Do not use any additional values.
-	*/
 	public static void main(String[] args) {
 
         // Create an array containing the names of the seven ski resorts
