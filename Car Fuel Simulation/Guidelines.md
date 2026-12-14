@@ -2,44 +2,108 @@
 
 ## Overview
 
-This project simulates driving five cars in 25-mile increments until every car runs out of gas. It demonstrates object composition (each `Car` object contains both a `FuelGauge` object and an `Odometer` object), arrays of objects, and writing output to a text file (`Assignment11.txt`) using `PrintWriter`.
+This project simulates driving five cars in 25-mile increments until every car runs out of gas. It builds on object composition—each `Car` object contains both an `Odometer` object and a `FuelGauge` object—and introduces writing program data to a text file (`Assignment11.txt`) using `PrintWriter`.
 
 ### Key Concepts
-- Multi-class object composition (`Car` HAS-A `FuelGauge` and `Odometer`)
-- Arrays of objects (`Car[]`) and enhanced `for-each` loops
-- Simulating state changes step by step in a `while` loop
+- Multi-class composition (`Car` HAS-A `Odometer` and `FuelGauge`)
+- Arrays of objects (`Car[]`) and tracking simulation order in a second array (`carsOutOfGas`)
 - File output with `java.io.File`, `java.io.PrintWriter`, and `throws IOException`
-- Private fields, getters, and setters
+- Preventing negative state values inside mutator methods (`updateGallons()`)
+- Coordinating four interacting classes in one Java file
 
 ---
 
 ## Objectives
 
-1. **Task 1:** Create five `Car` objects and store them in a `Car[]` array.
-2. **Task 2:** Display the starting details of all cars and write them to `Assignment11.txt`.
-3. **Task 3:** Simulate driving each car 25 miles per iteration until all cars run out of gas, recording and printing the order in which each car runs empty.
-4. **Task 4:** Display the final mileage and remaining gallons for all cars at the end of the simulation.
+1. **Task 1:** Create five `Car` objects using the specified values and store them in a `Car[]` array.
+2. **Task 2:** Write the initial car details to `Assignment11.txt` and display the starting table on the console.
+3. **Task 3:** Simulate driving the cars in 25-mile steps until all cars run out of gas, then display the cars in the exact order they ran out of gas.
+4. **Task 4:** Display all cars at the end of the simulation with their updated mileage and remaining gallons.
 
 ---
 
 ## Car Data
 
-| Owner | Model | MPG | Starting Gallons | Starting Mileage |
-|---|---|---:|---:|---:|
-| Donkey | Toyota Tundra | 15.0 | 8.0 | 34000.0 |
-| Fiona | Audi Q7 | 21.0 | 10.0 | 7110.0 |
-| Shrek | Jeep CJ5 | 14.0 | 5.0 | 11800.0 |
-| Farquad | Smart Car | 42.0 | 4.0 | 82700.0 |
-| Dragon | Chevy Suburban | 12.0 | 30.0 | 150245.0 |
+| Index | Owner | Model | Fuel Economy | Starting Gallons | Starting Mileage |
+|---:|---|---|---:|---:|---:|
+| 0 | Donkey | Toyota Tundra | 15 mpg | 8 | 34000 |
+| 1 | Fiona | Audi Q7 | 21 mpg | 10 | 7110 |
+| 2 | Shrek | Jeep CJ5 | 14 mpg | 5 | 11800 |
+| 3 | Farquad | Smart Car | 42 mpg | 4 | 82700 |
+| 4 | Dragon | Chevy Suburban | 12 mpg | 30 | 150245 |
+
+---
+
+## Required Methods (`CarFuelSimulation`)
+
+```java
+// Creates the 5 Car objects from the table and fills the array
+public static void createCars(Car[] cars)
+
+// Displays owner, model, MPG, gallons, and mileage for each car
+public static void printCars(Car[] cars)
+
+// Drives cars in 25-mile increments until all run out of gas and prints the out-of-gas order
+public static void simulation(Car[] cars)
+
+// Returns true if every car's fuelLevel is "Empty"; otherwise false
+public static boolean areAllCarsOutOfGas(Car[] cars)
+
+// Writes starting car details to Assignment11.txt
+public static void writeCarDetailsToFile(Car[] cars) throws IOException
+```
+
+---
+
+## File Output Setup (`Assignment11.txt`)
+
+- Import `java.io.File`, `java.io.IOException`, and `java.io.PrintWriter`.
+- Declare `throws IOException` on `main()` and `writeCarDetailsToFile()`.
+- Open `new File("Assignment11.txt")` with `PrintWriter`, write each car's owner, model, MPG, and gallons, close the `PrintWriter`, and print the file's absolute path.
 
 ---
 
 ## Class Specifications
 
-- **`CarFuelSimulation`:** Contains `main()`, `createCars()`, `printCars()`, `simulation()`, `areAllCarsOutOfGas()`, and `writeCarDetailsToFile()`.
-- **`Car`:** Stores `owner`, `model`, `mpg`, `fuelLevel` (`"Has Gas"` / `"Empty"`), `odometer` (`Odometer`), and `fuelGauge` (`FuelGauge`).
-- **`FuelGauge`:** Stores `gallons` and provides `getGallons()` and `updateGallons(double gallonsUsed)`.
-- **`Odometer`:** Stores `mileage` and provides `getMileage()` and `updateMiles(double milesTraveled)`.
+### `Car` Class
+- **Private Data Fields:**
+  - `owner` (`String`), `model` (`String`), `mpg` (`double`)
+  - `fuelLevel` (`String` — initialized to `"Has Gas"`, updated to `"Empty"`)
+  - `odometer` (`Odometer` — HAS-A relationship)
+  - `fuelGauge` (`FuelGauge` — HAS-A relationship)
+- **Constructor:** `public Car(String owner, String model, double mpg, double gallons, double mileage)`
+  - Initializes `owner`, `model`, `mpg`, sets `fuelLevel = "Has Gas"`, and instantiates `new Odometer(mileage)` and `new FuelGauge(gallons)`.
+- **Getters:** `getOwner()`, `getModel()`, `getMpg()`, `getFuelLevel()`, `getOdometer()`, `getFuelGauge()`.
+- **Setter:** `setFuelLevel(String fuelLevel)` only.
+
+### `FuelGauge` Class
+- **Private Data Fields:** `gallons` (`double`)
+- **Constructor:** `public FuelGauge(double gallons)`
+- **Getter:** `getGallons()` (no setter)
+- **Method:** `public void updateGallons(double gallonsUsed)`
+  - Decreases `gallons` by `gallonsUsed` only if `gallons >= gallonsUsed`; otherwise sets `gallons` to `0` so fuel never goes negative.
+
+### `Odometer` Class
+- **Private Data Fields:** `mileage` (`double`)
+- **Constructor:** `public Odometer(double mileage)`
+- **Getter:** `getMileage()` (no setter)
+- **Method:** `public void updateMiles(double milesTraveled)` — adds `milesTraveled` to `mileage`.
+
+---
+
+## Implementation Guidelines
+
+### Simulation Logic
+- Repeat a `while` loop until `areAllCarsOutOfGas(cars)` returns `true`.
+- On each pass (representing 25 miles of driving), check each car whose `fuelLevel` is `"Has Gas"`:
+  - Compute `gallonsNeededForIteration = 25.0 / car.getMpg()`.
+  - If `fuelGauge.getGallons() >= gallonsNeededForIteration`, call `updateGallons(gallonsNeededForIteration)` and `odometer.updateMiles(25.0)`.
+  - Otherwise, store the car in `carsOutOfGas[outOfGasIndex]`, increment `outOfGasIndex`, and call `car.setFuelLevel("Empty")`.
+- Cars remain in the original `cars` array after running out of gas so both `cars` and `carsOutOfGas` reference the same `Car` objects.
+
+### Class & File Organization
+- All instance variables in `Car`, `FuelGauge`, and `Odometer` must be `private`.
+- Place `CarFuelSimulation` first, followed by non-public `class Car`, `class FuelGauge`, and `class Odometer` in the same `.java` file.
 
 ---
 
@@ -76,9 +140,17 @@ Dragon     Chevy Suburban     12.00      0.83       150595.00
 
 ---
 
+## Development Approach
+
+1. Build `Car`, `FuelGauge`, and `Odometer` classes with private fields, constructors, getters, and update methods first.
+2. Implement `createCars()`, `printCars()`, and `writeCarDetailsToFile()`, and verify `Assignment11.txt` is written correctly.
+3. Implement `areAllCarsOutOfGas()` and `simulation()`, then verify the out-of-gas order and final mileage/fuel values.
+
+---
+
 ## Skills Demonstrated
 
-- Coordinating four interacting classes in one simulation program.
-- Delegating nested object updates through getters (`car.getFuelGauge().updateGallons(...)`).
-- Writing formatted data to a text file with `PrintWriter`.
-- Tracking termination state across a collection with `areAllCarsOutOfGas()`.
+- Coordinating four classes with multi-level object composition.
+- Delegating state updates through nested object getters.
+- Writing structured output to a text file with `PrintWriter` and `throws IOException`.
+- Guarding against invalid state (`gallons < 0`) in helper classes.
