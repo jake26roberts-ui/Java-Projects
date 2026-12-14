@@ -33,9 +33,9 @@ A simple guessing game where the player starts with a balance and wagers are app
 ## Input Validation
 - Only integer input is accepted.
 - If the player inputs a non-integer token, the input is consumed and treated as invalid.
-- If the entered integer is outside 1–100, the program prints:
+- If the entered integer is outside 1–10, the program prints:
   - "Invalid input."
-  - "Please enter a whole number from 1 to 10."
+  - "Please enter a whole number from 1 to 100."
 - The user entry method returns `-1` for non-integer input (or an invalid sentinel).
 
 ## Implementation Details (methods)
@@ -67,5 +67,5 @@ A simple guessing game where the player starts with a balance and wagers are app
 - Make win/loss amounts configurable constants.
 
 ## Notes
-- The current implementation uses `Math.random()` to generate the computer's number: `(int) ((Math.random() * 100) + 1)`.
+- The current implementation uses `Math.random()` to generate the computer's number: `(int) ((Math.random() * 10) + 1)`.
 - Keep messages and spelling consistent (e.g., "Well thats" → "Well that's").
