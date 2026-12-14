@@ -3,12 +3,6 @@ import java.util.Scanner;
 
 public class GuessingGame {
 
-	
-	/*
-	 * Name: Jacob Roberts
-	 * AI Prompted Project
-	 * Description: This program is a guessing game where the user and computer each choose a number between 1 and 100. If the user guesses the same number as the computer, they win $30. If they guess a different number, they lose $10. The game continues until the user runs out of money.
-	 */
 	public static void main(String[] args) {
 		Scanner input = new Scanner(System.in);
 		
