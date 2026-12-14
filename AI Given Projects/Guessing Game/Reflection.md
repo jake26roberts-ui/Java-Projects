@@ -36,7 +36,7 @@ This section contains screenshots or short recordings demonstrating important pa
 
 The computer's number is created with `(int)((Math.random() * 10) + 1)`. It prints as `Computer's Guess: ` followed by a number from 1 to 10 each round.
 
-<!-- Insert screenshot or recording here -->
+![Generating the Computer's Number](images/gg_random.png)
 
 ### 2. Reading the Player's Guess
 
@@ -44,7 +44,7 @@ The computer's number is created with `(int)((Math.random() * 10) + 1)`. It prin
 
 This method prints the prompt and checks `input.hasNextInt()`. If the next token is a whole number, it returns it. Otherwise it reads and discards the token with `input.next()` and returns `-1`.
 
-<!-- Insert screenshot or recording here -->
+![Reading the Player's Guess](images/gg_user_entry.png)
 
 ### 3. Winning and Losing
 
@@ -52,7 +52,7 @@ This method prints the prompt and checks `input.hasNextInt()`. If the next token
 
 `win()` adds the prize to the balance and `lose()` subtracts the penalty. The main loop stores the returned value in `balance` and prints it.
 
-<!-- Insert screenshot or recording here -->
+![Winning and Losing Methods](images/gg_win_lose.png)
 
 ### 4. Ending the Game
 
@@ -60,7 +60,7 @@ This method prints the prompt and checks `input.hasNextInt()`. If the next token
 
 When the balance drops to zero or below, the loop stops and the program prints `Well thats too bad... you're out of money :(` and `Have a nice drive home :)`.
 
-<!-- Insert screenshot or recording here -->
+![Invalid Input and Ending Messages](images/gg_end.png)
 
 ### 5. Sample Output
 
@@ -68,15 +68,15 @@ When the balance drops to zero or below, the loop stops and the program prints `
 
 A short run with the guess `1` showed the win and loss messages and the running balance after each round.
 
-<!-- Insert screenshot or recording here -->
+![Guessing Game Output](images/gg_output.png)
 
 ---
 
 ## Challenges
 
-The main challenge was deciding how hard to make the game. The guidelines say the computer picks from 1 to 10, but the input check in the code accepts 1 to 100. The range controls how often the player can win, so the input check and the computer's range have to agree.
+The main challenge was aligning the player's input range with the computer's random range. In an earlier version, the input check accepted 1 to 100 while the computer only picked from 1 to 10, meaning guesses above 10 could never win. Updating the check to `userGuess >= 1 && userGuess <= 10` fixed that mismatch and made the game fair.
 
-Another challenge was making the computer keep playing until the player runs out of money. The `while (balance > 0)` loop does this, but I had to make sure the balance is updated with the returned value from `win()` or `lose()` each round.
+Another challenge was making the computer keep playing until the player runs out of money. The `while (balance > 0)` loop does this, and I had to make sure the balance is updated with the returned value from `win()` or `lose()` each round.
 
 Working through these challenges helped me understand how a loop, a condition, and a method call all work together to keep a game running.
 
@@ -84,9 +84,9 @@ Working through these challenges helped me understand how a loop, a condition, a
 
 ## What Went Well
 
-The game follows the main rules in the spec. It starts with $100, awards $30 for an exact match, takes $10 for a miss, and ends with the two closing messages when the balance reaches zero.
+The game follows the main rules in the spec and now includes a formatted welcome banner and clearer instructions. It starts with $100, awards $30 for an exact match, takes $10 for a miss, and ends with the two closing messages when the balance reaches zero.
 
-The input handling works for bad input. Entering `abc` prints `Invalid input.` and asks for a new guess without crashing the program. Entering `0` prints the same error because it is outside the accepted range.
+The input handling works for bad input. Entering `abc` prints `Invalid input.` and asks for a new guess without crashing the program. Numbers outside `1` to `10` (such as `0` or `50`) are now properly rejected by the updated range check.
 
 Moving the win and loss math into `win()` and `lose()` made the main loop easy to follow.
 
@@ -94,11 +94,11 @@ Moving the win and loss math into `win()` and `lose()` made the main loop easy t
 
 ## What I Would Improve
 
-The biggest issue is the range mismatch. The code accepts any guess from 1 to 100, but the computer only picks from 1 to 10. In a test run I entered `50`, and the program accepted it without an error. A guess from 11 to 100 can never win, which is not what the game rules say. The error message also says `1 to 10`, but the check uses 100. I would make the range check match the computer's range, then make the message match the check.
+Now that the range check (`1` to `10`) matches the computer's random number range, one small mismatch remains in the error message: the `else` block still prints `Please enter a whole number from 1 to 100.` instead of `1 to 10`. I would update that text (and the prompt typo `the you and the computer`) so all messages match the rules.
 
-The game also has no way to quit early. The spec suggests entering `0` or `q` to leave. Right now the only way to stop is to lose all the money or to close the program. When I ended the input in a test run, the program crashed with `java.util.NoSuchElementException`, because `userEntry()` calls `input.next()` and there was no more input to read.
+The game also has no way to quit early. The spec suggests entering `0` or `q` to leave. Right now the only way to stop is to lose all the money or to close the program.
 
-Finally, the `Scanner` is never closed. The spec suggests closing it before the program exits, and I would add `input.close()` at the end of `main()`. I would also make the win message and the lose message use the same capitalization. Right now one says `Your Current Balance` and the other says `Your current balance`.
+Finally, the `Scanner` is never closed. The spec suggests closing it before the program exits, and I would add `input.close()` at the end of `main()`. I would also make the win message and the lose message use the same capitalization (`Your Current Balance` vs. `Your current balance`).
 
 ---
 
